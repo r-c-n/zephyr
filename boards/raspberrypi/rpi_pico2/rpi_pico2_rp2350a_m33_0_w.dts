@@ -16,6 +16,7 @@
 #include <raspberrypi/rpi_pico/rp2350a.dtsi>
 #include <raspberrypi/rpi_pico/m33.dtsi>
 #include "rpi_pico2_cpu0_common.dtsi"
+#include <zephyr/dt-bindings/dma/rpi-pico-dma-rp2350.h>
 
 &pinctrl {
 	pio0_spi0_default: pio0_spi0_default {
@@ -55,6 +56,9 @@
 		sio-gpios = <&gpio0 24 GPIO_ACTIVE_HIGH>;
 		pinctrl-0 = <&pio0_spi0_default>;
 		pinctrl-names = "default";
+		dmas = <&dma 0 RPI_PICO_DMA_SLOT_PIO0_TX0 0>,
+		<&dma 1 RPI_PICO_DMA_SLOT_PIO0_RX0 0>;
+		dma-names = "tx", "rx";
 		status = "okay";
 
 		airoc-wifi@0 {
@@ -79,4 +83,8 @@
 			};
 		};
 	};
+};
+
+&dma {
+	status = "okay";
 };
