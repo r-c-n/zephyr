@@ -239,10 +239,13 @@ manifest:
       groups:
         - hal
     - name: hal_rpi_pico
+      url: https://github.com/r-c-n/hal_rpi_pico
       path: modules/hal/rpi_pico
-      revision: 2e9dbf14fa56e5907aefb07e8e75010ec5210946
+      revision: hal_rpi_pico-connect-preview-zephyr
       groups:
         - hal
+      submodules:
+        - path: lib/cyw43-driver
     - name: hal_sifli
       revision: 86fa0e9433fda1a760e0077c19b8407ecceea2f9
       path: modules/hal/sifli
