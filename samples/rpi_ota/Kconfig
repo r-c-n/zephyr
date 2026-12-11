@@ -1,0 +1,8 @@
+# Copyright (c) 2026 Igalia S.L.
+# SPDX-License-Identifier: Apache-2.0
+
+config RPI_OTA_LOG_LEVEL
+	int "Default log level for the rpi_ota app"
+	default 3
+
+source "Kconfig.zephyr"
